@@ -1,0 +1,66 @@
+app:
+  timezone: Asia/Shanghai
+  language: zh
+  send_time: "08:00"
+
+topics:
+  - name: AI
+    enabled: true
+  - name: OpenAI
+    enabled: true
+  - name: AI Agent
+    enabled: true
+  - name: large language model
+    enabled: true
+
+sources:
+  rss:
+    - name: OpenAI News
+      url: https://openai.com/news/rss.xml
+      enabled: true
+    - name: Google AI
+      url: https://blog.google/technology/ai/rss/
+      enabled: true
+    - name: Google DeepMind
+      url: https://blog.google/technology/google-deepmind/rss/
+      enabled: true
+    - name: Meta Newsroom
+      url: https://about.fb.com/news/feed/
+      enabled: true
+    - name: Meta Engineering
+      url: https://engineering.fb.com/feed/
+      enabled: true
+    - name: Hugging Face Blog
+      url: https://huggingface.co/blog/feed.xml
+      enabled: true
+    - name: Microsoft Research
+      url: https://www.microsoft.com/en-us/research/feed/
+      enabled: true
+    - name: NVIDIA Blog
+      url: https://blogs.nvidia.com/feed/
+      enabled: true
+  search:
+    enabled: true
+    provider: serper
+    api_key_env: SERPER_API_KEY
+    num_results_per_topic: 10
+    fallback_to_rss: true
+
+telegram:
+  bot_token_env: TELEGRAM_BOT_TOKEN
+  chat_id: ""
+
+model:
+  provider: doubao
+  model: ""
+  api_key_env: DOUBAO_API_KEY
+  base_url: ""
+  temperature: 0.2
+  max_tokens: 3000
+
+brief:
+  lookback_hours: 24
+  max_articles_before_ai: 40
+  max_items_in_brief: 10
+  min_importance: 3
+  enable_dedupe: true
